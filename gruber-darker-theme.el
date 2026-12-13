@@ -1,4 +1,5 @@
-;;; gruber-darker-theme.el --- Gruber Darker color theme for Emacs 24.
+;; -*- lexical-binding: t; -*-
+;;; gruber-darker-theme.el --- Gruber Darker color theme for Emacs 24+.
 
 ;; Copyright (C) 2013-2016 Alexey Kutepov a.k.a rexim
 ;; Copyright (C) 2009-2010 Jason R. Blevins
@@ -35,7 +36,7 @@
 
 
 (deftheme gruber-darker
-  "Gruber Darker color theme for Emacs 24")
+  "Gruber Darker color theme for Emacs 24+")
 
 ;; Please, install rainbow-mode.
 ;; Colors with +x are lighter. Colors with -x are darker.
@@ -64,7 +65,7 @@
       )
   (custom-theme-set-variables
    'gruber-darker
-   '(frame-brackground-mode (quote dark)))
+   '(frame-background-mode (quote dark)))
 
   (custom-theme-set-faces
    'gruber-darker
@@ -94,7 +95,7 @@
    `(cursor ((t (:background ,gruber-darker-yellow))))
    `(default ((t ,(list :foreground gruber-darker-fg
                         :background gruber-darker-bg))))
-   `(fringe ((t ,(list :background nil
+   `(fringe ((t ,(list :background 'unspecified
                        :foreground gruber-darker-bg+2))))
    `(vertical-border ((t ,(list :foreground gruber-darker-bg+2))))
    `(link ((t (:foreground ,gruber-darker-niagara :underline t))))
@@ -102,16 +103,16 @@
    `(match ((t (:background ,gruber-darker-bg+4))))
    `(shadow ((t (:foreground ,gruber-darker-bg+4))))
    `(minibuffer-prompt ((t (:foreground ,gruber-darker-niagara))))
-   `(region ((t (:background ,gruber-darker-bg+3 :foreground nil))))
+   `(region ((t (:background ,gruber-darker-bg+3 :foreground unspecified))))
    `(secondary-selection ((t ,(list :background gruber-darker-bg+3
-                                    :foreground nil))))
+                                    :foreground 'unspecified))))
    `(trailing-whitespace ((t ,(list :foreground gruber-darker-black
                                     :background gruber-darker-red))))
    `(tooltip ((t ,(list :background gruber-darker-bg+4
                         :foreground gruber-darker-white))))
 
    ;; Calendar
-   `(holiday-face ((t (:foreground ,gruber-darker-red))))
+   `(holiday ((t (:foreground ,gruber-darker-red))))
 
    ;; Compilation
    `(compilation-info ((t ,(list :foreground gruber-darker-green
@@ -128,16 +129,16 @@
                                            :inherit 'unspecified))))
 
    ;; Completion
-   `(completions-annotations ((t (:inherit 'shadow))))
+   `(completions-annotations ((t (:inherit shadow))))
 
    ;; Custom
    `(custom-state ((t (:foreground ,gruber-darker-green))))
 
    ;; Diff
    `(diff-removed ((t ,(list :foreground gruber-darker-red+1
-                             :background nil))))
+                             :background 'unspecified))))
    `(diff-added ((t ,(list :foreground gruber-darker-green
-                           :background nil))))
+                           :background 'unspecified))))
 
    ;; Dired
    `(dired-directory ((t (:foreground ,gruber-darker-niagara :weight bold))))
@@ -191,27 +192,27 @@
    `(font-lock-warning-face ((t (:foreground ,gruber-darker-red))))
 
    ;; Flymake
-   `(flymake-errline
+   `(flymake-error
      ((((supports :underline (:style wave)))
        (:underline (:style wave :color ,gruber-darker-red)
                    :foreground unspecified
                    :background unspecified
                    :inherit unspecified))
       (t (:foreground ,gruber-darker-red :weight bold :underline t))))
-   `(flymake-warnline
+   `(flymake-warning
      ((((supports :underline (:style wave)))
        (:underline (:style wave :color ,gruber-darker-yellow)
                    :foreground unspecified
                    :background unspecified
                    :inherit unspecified))
-      (t (:forground ,gruber-darker-yellow :weight bold :underline t))))
-   `(flymake-infoline
+      (t (:foreground ,gruber-darker-yellow :weight bold :underline t))))
+   `(flymake-note
      ((((supports :underline (:style wave)))
        (:underline (:style wave :color ,gruber-darker-green)
                    :foreground unspecified
                    :background unspecified
                    :inherit unspecified))
-      (t (:forground ,gruber-darker-green :weight bold :underline t))))
+      (t (:foreground ,gruber-darker-green :weight bold :underline t))))
 
    ;; Flyspell
    `(flyspell-incorrect
@@ -262,16 +263,16 @@
    `(jabber-activity-personal-face ((t (:foreground ,gruber-darker-yellow :bold t))))
 
    ;; Line Highlighting
-   `(highlight ((t (:background ,gruber-darker-bg+1 :foreground nil))))
+   `(highlight ((t (:background ,gruber-darker-bg+1 :foreground unspecified))))
    `(highlight-current-line-face ((t ,(list :background gruber-darker-bg+1
-                                            :foreground nil))))
+                                            :foreground 'unspecified))))
 
    ;; line numbers
    `(line-number ((t (:inherit default :foreground ,gruber-darker-bg+4))))
    `(line-number-current-line ((t (:inherit line-number :foreground ,gruber-darker-yellow))))
 
    ;; Linum
-   `(linum ((t `(list :foreground gruber-darker-quartz
+   `(linum ((t ,(list :foreground gruber-darker-quartz
                       :background gruber-darker-bg))))
 
    ;; Magit
@@ -321,16 +322,15 @@
                         :background gruber-darker-fg+2))))
    `(isearch-fail ((t ,(list :foreground gruber-darker-black
                              :background gruber-darker-red))))
-   `(isearch-lazy-highlight-face ((t ,(list
-                                       :foreground gruber-darker-fg+1
-                                       :background gruber-darker-niagara-1))))
+   `(lazy-highlight ((t ,(list :foreground gruber-darker-fg+1
+                               :background gruber-darker-niagara-1))))
 
    ;; Sh
    `(sh-quoted-exec ((t (:foreground ,gruber-darker-red+1))))
 
    ;; Show Paren
-   `(show-paren-match-face ((t (:background ,gruber-darker-bg+4))))
-   `(show-paren-mismatch-face ((t (:background ,gruber-darker-red-1))))
+   `(show-paren-match ((t (:background ,gruber-darker-bg+4))))
+   `(show-paren-mismatch ((t (:background ,gruber-darker-red-1))))
 
    ;; Slime
    `(slime-repl-inputed-output-face ((t (:foreground ,gruber-darker-red))))
@@ -373,8 +373,8 @@
 
    ;; tab-bar
    `(tab-bar ((t (:background ,gruber-darker-bg+1 :foreground ,gruber-darker-bg+4))))
-   `(tab-bar-tab ((t (:background nil :foreground ,gruber-darker-yellow :weight bold))))
-   `(tab-bar-tab-inactive ((t (:background nil))))
+   `(tab-bar-tab ((t (:background unspecified :foreground ,gruber-darker-yellow :weight bold))))
+   `(tab-bar-tab-inactive ((t (:background unspecified))))
 
    ;; vterm / ansi-term
    `(term-color-black ((t (:foreground ,gruber-darker-bg+3 :background ,gruber-darker-bg+4))))
